@@ -18,7 +18,9 @@ pistas_casos = [
 culpables = [2, 3, 1]
 
 def mostrar_caso(titulo, descripcion):
-    print(titulo)
+    print("=" * 40)                   
+    print(titulo.upper().center(40))  
+    print("=" * 40)                    
     print(descripcion)
 
 def mostrar_acciones():
