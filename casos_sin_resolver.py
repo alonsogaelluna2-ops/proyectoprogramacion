@@ -3,6 +3,8 @@
 #(descripciones, historia, sospechosos, etc.) y probablemente piense que no se ejecuta de manera correcta
 #¡GRACIAS  Y DISFRUTA DEL JUEGO!
 
+puntuaciones = "puntuaciones.txt"
+
 sospechosos_casos = [
     ["1. Carlos, el vendedor", "2. Laura, la gerente", "3. Miguel, el guardia"],
     ["1. Diego, el compañero de cuarto", "2. Elena, la profesora", "3. Raúl, el mejor amigo"],
@@ -62,6 +64,9 @@ def investigar(caso):
                     puntos = 0
                 print("¡Caso resuelto!")
                 print("Puntuación obtenida:", puntos)
+                archivo = open("puntuaciones.txt", "a", encoding="utf-8")
+                archivo.write("Caso " + str(caso) + ": " + str(puntos) +"puntos\n")
+                archivo.close()
             else:
                 print("Acusación incorrecta")
                 print("El verdadero culpable era el sospechoso número", numero_culpable(caso))
